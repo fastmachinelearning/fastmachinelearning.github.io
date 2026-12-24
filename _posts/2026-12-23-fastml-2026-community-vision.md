@@ -3,7 +3,7 @@ layout: post
 title: "Fast ML for Science 2026 and a new community vision paper"
 description: "The 2026 Fast Machine Learning for Science Conference at UC San Diego, and the roadmap that came out of it: Fast Machine Learning for Science: A Community Vision"
 external_link: https://arxiv.org/abs/2612.37467
-image: /images/uploads/fastml_poster.png
+image: /images/fastml_group_photo_2026_thumb.jpg
 ---
 
 The seventh [Fast Machine Learning for Science Conference](https://indi.to/fastml26) took place at UC San Diego from August 31 to September 4, 2026. The program included 14 invited talks, 45 contributed talks, and 49 posters, along with tutorials, birds-of-a-feather sessions, panels on industry and on the DOE Genesis Mission, and a hackathon.
