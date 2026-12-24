@@ -7,7 +7,7 @@
       <h1 class="display-5 fw-bold text-center">{{page.title}}</h1>
       <hr>
       <br>
-      <div class="col-lg-6 mx-auto">
+      <div class="col-lg-6 mx-auto post-content">
         {{page.content | markdownify}}
         {% if page.external_link != "" and page.external_link != null %}
         <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
