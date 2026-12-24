@@ -44,7 +44,7 @@ Because QKerasV3 is built on `keras.ops`, the same model definition can be train
 
 ### hls4ml integration
 
-hls4ml v1.2 added a frontend for Keras 3. Unlike the Keras 2 frontend, which parses the serialized JSON representation of a model, the Keras 3 frontend inspects the model object directly. QKerasV3 models are converted with the usual `hls4ml.converters.convert_from_keras_model` call.
+hls4ml v1.2 added a frontend for Keras 3, and v1.4.0 added support for QKerasV3 models to it. Unlike the Keras 2 frontend, which parses the serialized JSON representation of a model, the Keras 3 frontend inspects the model object directly. QKerasV3 models are converted with the usual `hls4ml.converters.convert_from_keras_model` call.
 
 ### Layer and quantizer support
 
@@ -59,10 +59,9 @@ The table below summarizes the state as of this writing. See the [QKerasV3 docum
 | `QAveragePooling2D` | partial on PyTorch (asymmetric `"same"` padding not available for all shapes) |
 | `QOctaveConv2D` | partial on JAX and PyTorch |
 | `QBatchNormalization`, `QConv2DBatchnorm` | experimental |
-| AutoQKeras | not working in v1.2.x |
+| Magnitude pruning (`qkeras.pruning`) | supported on all backends since v1.3.0, except for recurrent layers |
+| AutoQKeras | not included in QKerasV3; see [qlearn](https://github.com/makoeppel/qlearn) for automatic quantization |
 | Export to QONNX | not available |
-
-<!-- TODO: the docs currently contradict themselves on pruning (warning box: not working in v1.2.x; body text: supported natively without tensorflow-model-optimization). Add the correct status to the table. -->
 
 The following Keras 3 layers and activations have no quantized counterpart yet: `MultiHeadAttention`, `GroupQueryAttention`, `ConvLSTM1D/2D/3D`, `LayerNormalization`, `GroupNormalization`, `RMSNormalization`, `PReLU`, `ELU`, `LeakyReLU`, `AlphaDropout`, `GaussianNoise`, `GaussianDropout`, and the `mish`, `swish`, `gelu`, `exponential` and `silu` activations.
 
@@ -240,7 +239,7 @@ hls4ml.report.read_vivado_report('../hls4ml_prjs/hls4ml_prj_qkerasv3')
 
 ## Summary
 
-QKerasV3 restores the QKeras → hls4ml workflow for Keras 3. The common layers and quantizers are supported on all three Keras backends, and hls4ml ≥ 1.2 converts the models directly. AutoQKeras, attention and normalization layers, and QONNX export are not available yet. Feedback and contributions are welcome on GitHub.
+QKerasV3 restores the QKeras → hls4ml workflow for Keras 3. The common layers and quantizers are supported on all three Keras backends, and hls4ml ≥ 1.4.0 converts the models directly. Attention and normalization layers and QONNX export are not available yet. Feedback and contributions are welcome on GitHub.
 
 <!-- TODO: add link to the QKerasV3 repository. -->
 

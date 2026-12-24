@@ -52,7 +52,7 @@ Because the output of `Quant` is a (quantized) floating-point tensor, the rest o
     </figcaption>
 </figure>
 
-Note that this particular model uses `BipolarQuant` for its weights, which hls4ml does not currently support (see Section 2); it can be processed with FINN.
+Note that this particular model uses `BipolarQuant` for its weights, which hls4ml supports since v1.2.0 (see Section 2). It can also be processed with FINN.
 
 QONNX is a joint effort of the hls4ml and FINN teams together with the Brevitas developers. The `qonnx` Python package provides:
 
@@ -83,8 +83,8 @@ Implementing `Quant` nodes literally, as a quantization followed by a dequantiza
 
 The practical consequences are:
 
-- Only `Quant` is supported (not `BipolarQuant` or `Trunc`).
-- `scale`, `zeropt` and `bitwidth` must be constants. `scale` and `zeropt` do not need to be scalars.
+- `Quant` and, since hls4ml v1.2.0, `BipolarQuant` are supported. `Trunc` is not.
+- The `scale`, `zeropt` and `bitwidth` of `Quant` and the `scale` of `BipolarQuant` must be constants. `scale` and `zeropt` do not need to be scalars.
 - When `zeropt = 0` and `scale` is a scalar power of two, the quantizer maps directly onto `ap_fixed` / `ac_fixed` types. This is the most robust case.
 - Other configurations need explicit scaling/unscaling in the generated design and are more likely to fail. Not every legal QONNX model can be parsed or synthesized.
 - The graph must be cleaned and converted to channels-last before conversion (Step 5 below).
@@ -258,9 +258,9 @@ What each step does:
 The same steps are available from the command line:
 
 ```bash
-qonnx_clean jet_tagger_qonnx.onnx
-qonnx_to_channels_last jet_tagger_qonnx_clean.onnx
-qonnx_clean jet_tagger_qonnx_clean_channels_last.onnx
+qonnx-cleanup jet_tagger_qonnx.onnx
+qonnx-to-channels-last jet_tagger_qonnx_clean.onnx
+qonnx-cleanup jet_tagger_qonnx_clean_channels_last.onnx
 ```
 
 ### Step 6: Validate the QONNX graph
